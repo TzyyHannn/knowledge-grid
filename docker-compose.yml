@@ -1,0 +1,30 @@
+version: "3.8"
+
+services:
+  db_primary:
+    image: postgres:16-alpine
+    container_name: kontainer_primary
+    environment:
+      POSTGRES_USER: admin_primary
+      POSTGRES_PASSWORD: password_primary
+      POSTGRES_DB: perpustakaan_primary_db
+    ports:
+      - "5432:5432"
+    networks:
+      - jaring_perpustakaan
+
+  db_secondary:
+    image: postgres:16-alpine
+    container_name: kontainer_secondary
+    environment:
+      POSTGRES_USER: admin_secondary
+      POSTGRES_PASSWORD: password_secondary
+      POSTGRES_DB: perpustakaan_secondary_db
+    ports:
+      - "5431:5432"
+    networks:
+      - jaring_perpustakaan
+
+networks:
+  jaring_perpustakaan:
+    driver: bridge
