@@ -52,4 +52,44 @@ Jalankan perintah ini di database penampung untuk menyimpan data sementara:
 ```sql
 INSERT INTO buffer_buku_lokal (judul, penulis, stok) 
 VALUES ('Pemrograman', 'Albe', 1);
+```
 
+---
+
+### 4. Mengambil data buku dari buffer
+
+```sql
+INSERT INTO koleksi_buku (id, judul, penulis, stok) SELECT id, judul, penulis, stok FROM buffer_buku_lokal WHERE status_sync = 'PENDING';
+```
+
+---
+
+### 5. Update ke koleksi buku
+
+```sql
+UPDATE buffer_buku_lokal SET status_sync = 'DONE' WHERE status_sync = 'PENDING';
+```
+
+---
+
+### 6. Pengujian dan verifikasi data
+
+```sql
+SELECT * FROM koleksi_buku;
+```
+
+---
+
+### 7. Insert dari db secondary ke db primary
+
+```sql
+INSERT INTO koleksi_buku (judul, penulis, stok) VALUES ('Pemrosesan Data', 'Einsten', 1);
+```
+
+---
+
+### 8. Cek di db primary
+
+```sql
+SELECT * FROM koleksi_buku;
+```
